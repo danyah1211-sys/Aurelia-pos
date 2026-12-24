@@ -672,7 +672,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = "aurelia_pos_state_v1";
+    const STORAGE_KEY = "aurelia_pos_state_v2";
 
     const DEFAULT_MENU = [
       { id: "m1", name: "BS latte", price: 20000, category: "قهوة" },
@@ -685,7 +685,13 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.menu) || parsed.menu.length === 0) {
+            parsed.menu = DEFAULT_MENU;
+          }
+          return parsed;
+        }
       } catch (e) {}
       return {
         adminEmail: null,
